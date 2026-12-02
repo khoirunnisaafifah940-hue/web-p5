@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NO CAP, NO BULLY — Kampanye P5</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #FFFDF7;
+            --black: #121212;
+            --yellow: #FFE600;
+            --pink: #FF5E8E;
+            --blue: #3B82F6;
+            --green: #00E676;
+            --purple: #A855F7;
+            --border: 3px solid #121212;
+            --shadow: 6px 6px 0px #121212;
+            --shadow-hover: 10px 10px 0px #121212;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            background-image: radial-gradient(#121212 1.2px, transparent 1.2px);
+            background-size: 28px 28px;
+            color: var(--black);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3, .brand {
+            font-family: 'Syne', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
+        }
+
+        /* Marquee Teks Berjalan di Paling Atas */
+        .marquee-bar {
+            background: var(--black);
+            color: var(--yellow);
+            padding: 10px 0;
+            font-weight: 700;
+            font-size: 0.9rem;
+            overflow: hidden;
+            white-space: nowrap;
+            border-bottom: var(--border);
+        }
+
+        .marquee-content {
+            display: inline-block;
+            animation: scrollText 18s linear infinite;
+        }
+
+        @keyframes scrollText {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Navbar Neo-Brutalist */
+        nav {
+            max-width: 1020px;
+            width: 92%;
+            margin: 24px auto 0;
+            background: white;
+            border: var(--border);
+            box-shadow: var(--shadow);
+            padding: 14px 24px;
+            border-radius: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .brand {
+            font-size: 1.4rem;
+            font-weight: 800;
+            background: var(--yellow);
+            padding: 4px 12px;
+            border: 2px solid var(--black);
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--black);
+            font-weight: 700;
+            font-size: 0.95rem;
+            padding: 8px 16px;
+            border: 2px solid transparent;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.15s;
+            display: inline-block;
+        }
+
+        nav ul li a:hover {
+            background: #f1f1f1;
+            border-color: var(--black);
+        }
+
+        nav ul li a.active {
+            background: var(--pink);
+            color: white;
+            border: 2px solid var(--black);
+            box-shadow: 3px 3px 0px var(--black);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1020px;
+            width: 92%;
+            margin: 35px auto;
+            flex: 1;
+        }
+
+        .page {
+            display: none;
+            animation: bounceIn 0.35s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes bounceIn {
+            0% { opacity: 0; transform: translateY(15px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hero Section */
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 0.7fr;
+            gap: 24px;
+            margin-bottom: 30px;
+        }
+
+        .hero-main {
+            background: var(--yellow);
+            border: var(--border);
+            box-shadow: var(--shadow);
+            border-radius: 24px;
+            padding: 45px 35px;
+        }
+
+        .tag-pill {
+            display: inline-block;
+            background: var(--black);
+            color: white;
+            padding: 6px 14px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            border-radius: 6px;
+            margin-bottom: 18px;
+        }
+
+        .hero-main h1 {
+            font-size: 2.8rem;
+            line-height: 1.05;
+            margin-bottom: 18px;
+        }
+
+        .hero-main p {
+            font-size: 1.1rem;
+            font-weight: 500;
+            line-height: 1.5;
+            margin-bottom: 28px;
+        }
+
+        .hero-side {
+            background: var(--purple);
+            color: white;
+            border: var(--border);
+            box-shadow: var(--shadow);
+            border-radius: 24px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            text-align: center;
+        }
+
+        .big-stat {
+            font-family: 'Syne', sans-serif;
+            font-size: 4rem;
+            font-weight: 800;
+            color: var(--yellow);
+            text-shadow: 4px 4px 0px var(--black);
+            line-height: 1;
+        }
+
+        /* Tombol Brutal */
+        .btn-brutal {
+            background: var(--green);
+            color: var(--black);
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 1rem;
+            padding: 15px 28px;
+            border: var(--border);
+            box-shadow: 4px 4px 0px var(--black);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .btn-brutal:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 7px 7px 0px var(--black);
+        }
+
+        .btn-brutal:active {
+            transform: translate(3px, 3px);
+            box-shadow: 1px 1px 0px var(--black);
+        }
+
+        /* Grid & Kartu */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: white;
+            border: var(--border);
+            box-shadow: var(--shadow);
+            border-radius: 20px;
+            padding: 28px;
+            transition: 0.2s;
+        }
+
+        .card:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+
+        .icon-square {
+            width: 50px;
+            height: 50px;
+            border: 2px solid var(--black);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            flex-shrink: 0;
+        }
+
+        .c-yellow { background: var(--yellow); }
+        .c-pink { background: var(--pink); }
+        .c-blue { background: var(--blue); color: white; }
+        .c-green { background: var(--green); }
+
+        .card h3 {
+            font-size: 1.3rem;
+        }
+
+        .card p {
+            font-size: 0.98rem;
+            line-height: 1.6;
+            color: #27272A;
+        }
+
+        .section-banner {
+            background: var(--black);
+            color: white;
+            padding: 24px 30px;
+            border-radius: 20px;
+            margin-bottom: 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .section-banner h2 {
+            font-size: 1.9rem;
+            color: var(--yellow);
+        }
+
+        /* Kuis Interaktif Multi-Soal */
+        .quiz-container {
+            background: #E0F2FE;
+            border: var(--border);
+            box-shadow: var(--shadow);
+            border-radius: 24px;
+            padding: 32px;
+            margin-top: 28px;
+        }
+
+        .q-option {
+            display: block;
+            width: 100%;
+            text-align: left;
+            background: white;
+            border: 2px solid var(--black);
+            box-shadow: 3px 3px 0px var(--black);
+            padding: 14px 18px;
+            border-radius: 12px;
+            margin-top: 12px;
+            font-weight: 700;
+            font-size: 0.98rem;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+
+        .q-option:hover {
+            background: var(--yellow);
+            transform: translateX(4px);
+        }
+
+        /* Social Media Buttons */
+        .soc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 16px;
+            margin-top: 22px;
+        }
+
+        .soc-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px;
+            border: var(--border);
+            box-shadow: 4px 4px 0px var(--black);
+            border-radius: 14px;
+            text-decoration: none;
+            color: var(--black);
+            font-weight: 800;
+            font-size: 1.05rem;
+            transition: 0.15s;
+        }
+
+        .soc-link:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 7px 7px 0px var(--black);
+        }
+
+        .bg-ig { background: #FF85A1; }
+        .bg-tt { background: #00F5D4; }
+        .bg-th { background: #FEE440; }
+        .bg-x { background: #9B5DE5; color: white; }
+
+        footer {
+            background: var(--black);
+            color: white;
+            text-align: center;
+            padding: 22px;
+            font-weight: 700;
+            margin-top: 50px;
+            border-top: var(--border);
+        }
+
+        @media (max-width: 768px) {
+            .hero-grid { grid-template-columns: 1fr; }
+            .hero-main h1 { font-size: 2.1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- MARQUEE BERJALAN -->
+    <div class="marquee-bar">
+        <div class="marquee-content">
+            ⚡ STOP BULLYING • BERCANDA ADA BATASNYA • JADILAH TEMAN YANG AMAN • EMPATI ITU KEREN • KAMPANYE P5 ANTI-PERUNDUNGAN • SPEAK UP & STAND UP • &nbsp;&nbsp;&nbsp;&nbsp;
+            ⚡ STOP BULLYING • BERCANDA ADA BATASNYA • JADILAH TEMAN YANG AMAN • EMPATI ITU KEREN • KAMPANYE P5 ANTI-PERUNDUNGAN • SPEAK UP & STAND UP •
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav>
+        <a onclick="bukaTab('beranda')" class="brand">NO CAP, NO BULLY</a>
+        <ul>
+            <li><a onclick="bukaTab('beranda')" class="tab-btn active">01. Beranda</a></li>
+            <li><a onclick="bukaTab('jenis')" class="tab-btn">02. Jenis Bullying</a></li>
+            <li><a onclick="bukaTab('dampak')" class="tab-btn">03. Dampak & Kuis</a></li>
+            <li><a onclick="bukaTab('aksi')" class="tab-btn">04. Aksi & Sosmed</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+
+        <!-- HALAMAN 1: BERANDA -->
+        <section id="beranda" class="page active">
+            <div class="hero-grid">
+                <div class="hero-main">
+                    <span class="tag-pill">PROYEK P5 • KAMPANYE MANDIRI</span>
+                    <h1>NGE-BULLY NGGAK BIKIN KAMU KELIHATAN KEREN.</h1>
+                    <p>Sekolah seharusnya jadi tempat paling seru buat bertumbuh, bukan zona penuh tekanan. Saatnya berhenti menormalisasi hinaan berkedok "cuma bercanda".</p>
+                    <button onclick="bukaTab('jenis')" class="btn-brutal">KENALI JENISNYA →</button>
+                </div>
+                <div class="hero-side">
+                    <span style="font-weight: 700; background: var(--black); padding: 4px 12px; border-radius: 6px;">FAKTA PENTING</span>
+                    <div>
+                        <div class="big-stat">41%</div>
+                        <p style="font-weight: 600; margin-top: 10px;">Pelajar pernah mengalami perundungan di sekolah maupun media sosial.</p>
+                    </div>
+                    <span style="font-size: 0.85rem; opacity: 0.9;">*Data survei remaja global</span>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="icon-square c-blue">💬</div>
+                        <h3>Beda Bercanda vs Bullying</h3>
+                    </div>
+                    <p><strong>Bercanda</strong> bikin semua pihak ketawa bareng. Kalau cuma satu pihak yang ketawa sementara yang lain dipermalukan atau sakit hati, itu namanya <strong>Bullying</strong>.</p>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="icon-square c-green">🛡️</div>
+                        <h3>Kekuatan Penonton (Bystander)</h3>
+                    </div>
+                    <p>Perundungan terus terjadi karena banyak yang memilih diam. Saat kamu berani membela korban atau melapor, pelaku langsung kehilangan kekuatannya.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- HALAMAN 2: JENIS BULLYING -->
+        <section id="jenis" class="page">
+            <div class="section-banner">
+                <h2>4 BENTUK PERUNDUNGAN</h2>
+                <span>Kenali biar nggak ikutan jadi pelaku!</span>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="icon-square c-pink">👊</div>
+                        <h3>1. Bullying Fisik</h3>
+                    </div>
+                    <p>Menyakiti tubuh atau merusak barang milik orang lain. Contoh: memukul, mendorong dengan kasar, menjegal kaki, atau menyembunyikan barang teman.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="icon-square c-yellow">🗣️</div>
+                        <h3>2. Bullying Verbal</h3>
+                    </div>
+                    <p>Menyerang mental lewat ucapan. Contoh: <em>body shaming</em>, memanggil dengan julukan menghina, membentak, atau mengancam.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="icon-square c-blue">🚫</div>
+                        <h3>3. Bullying Sosial</h3>
+                    </div>
+                    <p>Merusak relasi pertemanan seseorang. Contoh: sengaja mengucilkan dari kelompok, menyebar gosip bohong, dan mempermalukan di depan umum.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="icon-square c-green">📱</div>
+                        <h3>4. Cyberbullying</h3>
+                    </div>
+                    <p>Perundungan lewat HP/internet. Contoh: spam komentar jahat di TikTok/IG, menyebar foto aib di grup chat, atau meneror lewat pesan anonim.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- HALAMAN 3: DAMPAK & KUIS INTERAKTIF -->
+        <section id="dampak" class="page">
+            <div class="section-banner">
+                <h2>DAMPAK NYATA BULLYING</h2>
+                <span>Luka batin nggak kelihatan, tapi sakitnya lama.</span>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="icon-square c-pink">🧠</div>
+                        <h3>Kesehatan Mental Terganggu</h3>
+                    </div>
+                    <p>Korban mengalami kecemasan berlebih, krisis percaya diri, sulit tidur, hingga depresi karena terus merasa terancam.</p>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="icon-square c-yellow">📉</div>
+                        <h3>Prestasi & Sosial Menurun</h3>
+                    </div>
+                    <p>Konsentrasi belajar hilang, takut berangkat ke sekolah, dan menutup diri dari lingkungan karena sulit percaya sama orang lain.</p>
+                </div>
+            </div>
+
+            <!-- Kuis Interaktif -->
+            <div class="quiz-container">
+                <span class="tag-pill">MINI QUIZ • CEK SIKAPMU</span>
+                <h3 id="q-text" style="font-size: 1.35rem; margin-bottom: 10px;">1. Kamu lihat ada kolom komentar TikTok temanmu penuh hujatan fisik. Apa tindakanmu?</h3>
+                <div id="q-options">
+                    <button class="q-option" onclick="jawabKuis(1, true)">A. Tulis komentar positif untuk mendukungnya & bantu report akun pembully</button>
+                    <button class="q-option" onclick="jawabKuis(1, false)">B. Ikut komen lucu-lucuan biar dapat banyak likes</button>
+                    <button class="q-option" onclick="jawabKuis(1, false)">C. Screenshot lalu sebar ke grup kelas biar makin rame</button>
+                </div>
+                <p id="q-result" style="margin-top: 16px; font-weight: 700; font-size: 1.05rem;"></p>
+            </div>
+        </section>
+
+        <!-- HALAMAN 4: AKSI & SOSIAL MEDIA -->
+        <section id="aksi" class="page">
+            <div class="section-banner">
+                <h2>AKSI NYATA & KONEKSI</h2>
+                <span>Mulai perubahan dari lingkaran terdekatmu!</span>
+            </div>
+
+            <div class="grid-2" style="margin-bottom: 24px;">
+                <div class="card" style="background: var(--yellow);">
+                    <h3>📢 Kalau Kamu Jadi Korban:</h3>
+                    <p style="margin-top: 10px;">1. Jangan salahkan dirimu sendiri.<br>2. Simpan bukti (screenshot chat/komentar).<br>3. Cerita ke Guru BK, wali kelas, atau orang tua.</p>
+                </div>
+                <div class="card" style="background: var(--green);">
+                    <h3>🤝 Kalau Kamu Melihat Teman Di-bully:</h3>
+                    <p style="margin-top: 10px;">1. Jangan ikut menertawakan.<br>2. Ajak korban menjauh dari situasi tersebut.<br>3. Dampingi korban untuk melapor ke guru.</p>
+                </div>
+            </div>
+
+            <div class="card" style="text-align: center;">
+                <h3>TERHUBUNG DI MEDIA SOSIAL SAYA</h3>
+                <p style="margin-top: 8px;">Ikuti dan dukung kampanye anti-bullying lewat akun media sosial pribadi saya di bawah ini:</p>
+                
+                <!-- GANTI USERNAME DI BAWAH INI DENGAN USERNAME KAMU -->
+                <div class="soc-grid">
+                    <a href="https://instagram.com/username_kamu" target="_blank" class="soc-link bg-ig">📸 Instagram</a>
+                    <a href="https://tiktok.com/@username_kamu" target="_blank" class="soc-link bg-tt">🎵 TikTok</a>
+                    <a href="https://threads.net/@username_kamu" target="_blank" class="soc-link bg-th">🧵 Threads</a>
+                    <a href="https://x.com/username_kamu" target="_blank" class="soc-link bg-x">𝕏 Twitter / X</a>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        PROYEK P5 ANTI-BULLYING • DIKERJAKAN MANDIRI OLEH [NAMA LENGKAP KAMU]
+    </footer>
+
+    <script>
+        function bukaTab(idHalaman) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(idHalaman).classList.add('active');
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('onclick').includes(`'${idHalaman}'`)) {
+                    btn.classList.add('active');
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function jawabKuis(nomor, benar) {
+            const res = document.getElementById('q-result');
+            if (benar) {
+                res.style.color = '#047857';
+                res.innerText = '🔥 KEREN! Dukungan kecil di kolom komentar dan fitur report sangat berarti buat mental korban.';
+            } else {
+                res.style.color = '#DC2626';
+                res.innerText = '⚠️ WADUH! Ikut menyebarkan atau menertawakan sama saja dengan memperparah cyberbullying.';
+            }
+        }
+    </script>
+</body>
+</html>
